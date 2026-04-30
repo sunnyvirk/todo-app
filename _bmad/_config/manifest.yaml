@@ -1,0 +1,22 @@
+installation:
+  version: 6.5.1-next.5
+  installDate: 2026-04-30T12:30:03.212Z
+  lastUpdated: 2026-04-30T12:30:03.212Z
+modules:
+  - name: core
+    version: 6.5.1-next.5
+    installDate: 2026-04-30T12:30:03.181Z
+    lastUpdated: 2026-04-30T12:30:03.211Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.5.1-next.5
+    installDate: 2026-04-30T12:30:03.152Z
+    lastUpdated: 2026-04-30T12:30:03.212Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+ides:
+  - cursor
+  - claude-code

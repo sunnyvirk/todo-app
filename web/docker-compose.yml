@@ -1,0 +1,33 @@
+# Full stack: Postgres + Next.js (FR-020). Run from `web/`: `docker compose up --build`.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: todo
+      POSTGRES_DB: todo
+    ports:
+      # Host 5433 avoids clashing with a local Postgres on 5432.
+      - "5433:5432"
+    volumes:
+      - todo_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todo -d todo"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://todo:todo@db:5432/todo
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  todo_pg_data:
