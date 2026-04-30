@@ -1,0 +1,4 @@
+# Tell GitHub Linguist to ignore framework/tooling directories
+.agents/**  linguist-vendored
+.claude/**  linguist-vendored
+_bmad/**    linguist-vendored
